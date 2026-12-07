@@ -101,6 +101,7 @@ export const projects: TimelineEntry[] = [
         startDate: "April 2023",
         endDate: "May 2023",
         title: "Jordle",
+        logo: "images/jordle.svg",
         description: "An open-source word game inspired by Wordle.",
         role: "Developer",
         points: [
