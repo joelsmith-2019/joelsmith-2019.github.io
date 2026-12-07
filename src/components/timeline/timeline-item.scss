@@ -71,11 +71,36 @@
 .project-links { column-gap: 1.25rem; }
 .project-links a { color: var(--accent); text-decoration-color: #916c55; text-underline-offset: .23em; }
 .project-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
-@media (max-width: 575px) {
-    .timeline-date { flex-basis: 1.35rem; }
-    .timeline-date > span:not(.date-rule) {
-        writing-mode: vertical-rl;
-        transform: rotate(180deg);
-        white-space: nowrap;
+@media (max-width: 767px) {
+    :host {
+        display: block;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+    }
+    :host(:not(:first-child)) { margin-top: 1rem; }
+    .timeline-detail { padding: 0; background: transparent; border: 0; }
+    .project-description, .project-points {
+        font-size: .9375rem;
+        line-height: 1.5;
+    }
+    .timeline-date {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: .45rem;
+        margin-bottom: 1.15rem;
+        font-size: clamp(.8125rem, 3.6vw, .875rem);
+        text-align: left;
+    }
+    .date-rule {
+        border-left: 0;
+        border-top: 1px solid currentColor;
+    }
+    .date-rule::after {
+        top: -.5px;
+        right: 0;
+        left: auto;
+        transform: translateY(-50%) rotate(45deg);
     }
 }
