@@ -1,18 +1,20 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
+import { AboutSection } from './components/about/about-section';
+import { ContactSection } from './components/contact/contact-section';
+import { SiteFooter } from './components/footer/site-footer';
+import { Hero } from './components/home/hero';
 import { Navigation } from './components/navbar/navigation';
-import { TimelineItem } from './components/project/timeline-item';
-import { positions, projects } from './timeline-data';
+import { timelines } from './components/timeline/timeline-data';
+import { TimelineSection } from './components/timeline/timeline-section';
 
 @Component({
     selector: 'app-root',
-    imports: [Navigation, TimelineItem],
+    imports: [Navigation, Hero, AboutSection, TimelineSection, ContactSection, SiteFooter],
     templateUrl: './app.html',
+    styleUrl: './app.scss',
 })
 export class App {
-    protected readonly timelines = [
-        { id: 'experience', title: 'Experience', entries: positions },
-        { id: 'projects', title: 'Projects', entries: projects },
-    ];
+    protected readonly timelines = timelines;
     private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
     constructor() {

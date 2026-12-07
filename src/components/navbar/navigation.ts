@@ -3,6 +3,7 @@ import { Component, ElementRef, signal, viewChild } from '@angular/core';
 @Component({
     selector: 'header[appNavigation]',
     templateUrl: './navigation.html',
+    styleUrl: './navigation.scss',
     host: { '(document:keydown.escape)': 'closeOnEscape()' },
 })
 export class Navigation {

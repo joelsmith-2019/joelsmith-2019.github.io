@@ -1,6 +1,6 @@
-#about .section-header { margin-bottom: 1.3rem; }
-#about .section-body { max-width: 64ch; font-size: clamp(1.05rem, 1.4vw, 1.18rem); }
-#about .section-body p:last-child { margin-bottom: 0; }
+.section-header { margin-bottom: 1.3rem; }
+.section-body { max-width: 64ch; font-size: clamp(1.05rem, 1.4vw, 1.18rem); }
+.section-body p:last-child { margin-bottom: 0; }
 
 .profile-picture {
     width: min(100%, 250px);

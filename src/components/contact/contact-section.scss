@@ -1,0 +1,27 @@
+:host {
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+h2::before { margin-inline: auto; }
+.contact-links { gap: .65rem; }
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .65rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: .95rem;
+    font-weight: 550;
+    line-height: 1.35;
+    text-decoration: none;
+}
+.secondary { color: var(--ink); background: var(--surface); }
+.secondary:hover { color: var(--ink); border-color: var(--accent); }
+@media (max-width: 399px) {
+    .contact-links { flex-direction: column; }
+}

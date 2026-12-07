@@ -1,10 +1,10 @@
-.timeline-entry {
+:host {
     display: flex;
     gap: clamp(.75rem, 4vw, 4rem);
     padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
 }
-.timeline-entry.reversed { flex-direction: row-reverse; }
-.timeline-entry + .timeline-entry { border-top: 1px solid var(--line); }
+:host(.reversed) { flex-direction: row-reverse; }
+:host(:not(:first-child)) { border-top: 1px solid var(--line); }
 .timeline-date {
     flex: 0 0 max(8rem, 20%);
     display: flex;
@@ -59,7 +59,15 @@
 .project-points li + li { margin-top: .45rem; }
 .project-points li::marker { color: var(--accent); }
 .project-skills, .project-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.15rem 0 0; padding: 0; }
-.project-skills .skill { background: var(--canvas); }
+.skill {
+    display: inline-block;
+    padding: .22rem .55rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--canvas);
+    color: var(--body-ink);
+    font: .875rem/1.4 var(--mono);
+}
 .project-links { column-gap: 1.25rem; }
 .project-links a { color: var(--accent); text-decoration-color: #916c55; text-underline-offset: .23em; }
 .project-links a:hover { color: var(--ink); text-decoration-color: currentColor; }

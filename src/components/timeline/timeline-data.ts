@@ -10,7 +10,13 @@ export interface TimelineEntry {
     website?: string;
 }
 
-export const positions: TimelineEntry[] = [
+export interface Timeline {
+    id: string;
+    title: string;
+    entries: readonly TimelineEntry[];
+}
+
+const positions: TimelineEntry[] = [
     {
         startDate: "May 2025",
         endDate: "Present",
@@ -96,7 +102,7 @@ export const positions: TimelineEntry[] = [
     }
 ];
 
-export const projects: TimelineEntry[] = [
+const projects: TimelineEntry[] = [
     {
         startDate: "April 2023",
         endDate: "May 2023",
@@ -141,4 +147,9 @@ export const projects: TimelineEntry[] = [
         ],
         skills: ["Java", "Maven", "MySQL", "Redis", "Linux"],
     }
+];
+
+export const timelines: readonly Timeline[] = [
+    { id: 'experience', title: 'Experience', entries: positions },
+    { id: 'projects', title: 'Projects', entries: projects },
 ];

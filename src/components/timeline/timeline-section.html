@@ -1,0 +1,12 @@
+@let section = timeline();
+<div class="section-content">
+    <div class="section-header" data-reveal="left">
+        <h2 class="section-title" [id]="section.id + '-title'">{{ section.title }}</h2>
+    </div>
+    <div class="section-body">
+        @for (entry of section.entries; track entry.title; let odd = $odd) {
+            <article appTimelineEntry [entry]="entry" class="project timeline-entry"
+                [class.reversed]="odd" [attr.data-reveal]="odd ? 'right' : 'left'"></article>
+        }
+    </div>
+</div>

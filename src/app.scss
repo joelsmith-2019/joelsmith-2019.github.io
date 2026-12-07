@@ -1,0 +1,4 @@
+main { overflow: clip; }
+
+.skip-link { position: fixed; z-index: 10; top: -5rem; left: var(--gutter); padding: .7rem 1rem; background: var(--canvas); color: var(--ink); }
+.skip-link:focus { top: .5rem; }

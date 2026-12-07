@@ -19,8 +19,12 @@ describe('portfolio', () => {
     });
 
     it('keeps navigation anchors in page order and skills on timeline entries', () => {
-        const sections = Array.from(page.querySelectorAll('main section'), section => section.id);
+        const sectionElements = Array.from(page.querySelectorAll('main section'));
+        const sections = sectionElements.map(section => section.id);
         expect(sections).toEqual(['home', 'about', 'experience', 'projects', 'contact']);
+        for (const section of sectionElements) {
+            expect(section.getAttribute('aria-labelledby')).toBe(section.querySelector('h1, h2')?.id);
+        }
         const links = Array.from(page.querySelectorAll('nav a'), link => link.getAttribute('href'));
         expect(links).toEqual(sections.map(id => '#' + id));
         for (const link of page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
