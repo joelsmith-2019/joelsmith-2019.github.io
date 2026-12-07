@@ -1,0 +1,73 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header appNavigation class="portfolio-nav"></header>
+<main id="main" #main tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+        <div class="page-width hero-layout">
+            <h1 id="hero-title">Joel Smith</h1>
+            <p class="hero-role">Software Developer</p>
+            <p class="hero-location">Dallas, Texas</p>
+            <div class="hero-actions">
+                <a class="profile-link icon-link" href="https://www.linkedin.com/in/joelsmith-2019/">
+                    <svg class="link-icon" aria-hidden="true" focusable="false"><use href="images/link-icons.svg#linkedin"></use></svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a class="profile-link icon-link" href="https://github.com/joelsmith-2019">
+                    <svg class="link-icon" aria-hidden="true" focusable="false"><use href="images/link-icons.svg#github"></use></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+            <a class="hero-scroll" href="#about" aria-label="Scroll to About me"></a>
+        </div>
+    </section>
+    <div class="sections">
+        <section id="about" class="page-width section-container" aria-labelledby="about-title" tabindex="-1">
+            <div class="section-content row align-items-center gy-4">
+                <div class="col-md-8" data-reveal="left">
+                    <div class="section-header"><h2 id="about-title">About me</h2></div>
+                    <div class="section-body">
+                        <p>Hello, my name is Joel Smith and I am a software developer at Ondo Finance. Ever since my introduction to programming, I have been fascinated with software and technology. I enjoy solving problems and making life easier through code.</p>
+                        <p>Some of my favorite programming languages and technologies that I have been recently working with include Golang, TypeScript, Angular, and cross-platform tooling such as Capacitor. In addition to programming, I spend my free time researching and getting involved in cryptocurrency.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-center" data-reveal="right">
+                    <div class="profile-picture">
+                        <img src="images/profile.jpg" width="460" height="460" alt="Joel Smith" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        @for (section of timelines; track section.id) {
+            <section [id]="section.id" class="page-width section-container" [attr.aria-labelledby]="section.id + '-title'" tabindex="-1">
+                <div class="section-content">
+                    <div class="section-header" data-reveal="left">
+                        <h2 [id]="section.id + '-title'">{{ section.title }}</h2>
+                    </div>
+                    <div class="section-body">
+                        @for (entry of section.entries; track entry.title; let odd = $odd) {
+                            <article appTimelineEntry [entry]="entry" class="project timeline-entry"
+                                [class.reversed]="odd" [attr.data-reveal]="odd ? 'right' : 'left'"></article>
+                        }
+                    </div>
+                </div>
+            </section>
+        }
+    </div>
+    <section id="contact" class="page-width text-center" aria-labelledby="contact-title" tabindex="-1">
+        <h2 id="contact-title" data-reveal="left">Contact me</h2>
+        <div class="row align-items-center justify-content-center gy-3 mx-1 my-2">
+            <p class="col-lg-6 mb-0" data-reveal="left">Connect with me on LinkedIn, GitHub, or via email.</p>
+            <div class="col-lg-6 d-flex justify-content-center flex-wrap contact-links" data-reveal="right">
+                <a class="button secondary" href="https://www.linkedin.com/in/joelsmith-2019/">
+                    <svg class="link-icon" aria-hidden="true" focusable="false"><use href="images/link-icons.svg#linkedin"></use></svg> LinkedIn
+                </a>
+                <a class="button secondary" href="https://github.com/joelsmith-2019">
+                    <svg class="link-icon" aria-hidden="true" focusable="false"><use href="images/link-icons.svg#github"></use></svg> GitHub
+                </a>
+                <a class="button secondary" href="mailto:joelsmith.2019@gmail.com">Email</a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="footer page-width text-center">
+    <a href="#home">Designed and Developed by Joel Smith</a>
+</footer>

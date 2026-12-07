@@ -1,0 +1,17 @@
+<nav class="page-width navbar navbar-expand-md" aria-label="Main navigation">
+    <a href="#home" class="logo-container n-link ps-0" aria-label="Joel Smith, home" (click)="open.set(false)">
+        <span class="logo">JS</span>
+    </a>
+    <button #toggle class="navbar-toggler" type="button" aria-controls="navigation"
+        [attr.aria-label]="open() ? 'Close navigation' : 'Open navigation'"
+        [attr.aria-expanded]="open()" (click)="open.set(!open())">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <div id="navigation" class="collapse navbar-collapse" [class.show]="open()">
+        <ul class="navbar-nav ms-md-auto">
+            @for (name of links; track name) {
+                <li><a class="n-link" [href]="'#' + name.toLowerCase()" (click)="open.set(false)">{{ name }}</a></li>
+            }
+        </ul>
+    </div>
+</nav>

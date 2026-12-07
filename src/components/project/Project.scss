@@ -1,49 +1,73 @@
-@use '../../App';
-
-.project {
-
-    padding: 20px 0px;
-    margin: 60px 0px;
-
-    // background-color: rgba(App.$background-surface, 0.35);
-    border-radius: 5px;
-    transition: all 0.3s ease-in-out;
-
-    &:hover {
-        background-color: App.$background-overlay;
-    }
-
-    .project-date-hr {
-        color: App.$low-emphasis-color;
-        font-style: italic;
-    }
-
-    .project-role {
-        text-transform: uppercase;
-    }
-
-    .project-title {
-        font-weight: bold;
-        color: App.$primary;
-    }
-
-    .project-description {
-        font-weight: 300;
-        color: App.$low-emphasis-color;
-    }
-
-    .project-points {
-        margin: 0px 20px;
-
-        ul {
-            padding: 0;
-        }
-    }
-
-    .project-links {
-
-        .social-icon:not(:first-child) {
-            margin-left: 20px;
-        }
+.timeline-entry {
+    display: flex;
+    gap: clamp(.75rem, 4vw, 4rem);
+    padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.timeline-entry.reversed { flex-direction: row-reverse; }
+.timeline-entry + .timeline-entry { border-top: 1px solid var(--line); }
+.timeline-date {
+    flex: 0 0 max(8rem, 20%);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    color: var(--muted);
+    font: .875rem/1.45 var(--mono);
+    text-align: center;
+}
+.date-rule {
+    position: relative;
+    flex: 1 0 1.25rem;
+    color: #b8896d;
+    border-left: 1px solid currentColor;
+}
+.date-rule::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -.5px;
+    width: .45rem;
+    height: .45rem;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: translateX(-50%) rotate(-45deg);
+}
+.timeline-detail {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1.25rem, 2.9vw, 2.4rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.project-role { margin-bottom: .65rem; color: var(--accent); font: .82rem/1.4 var(--mono); letter-spacing: .065em; text-transform: uppercase; }
+.project-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 .8rem;
+    color: var(--ink);
+    font-size: clamp(1.65rem, 2.8vw, 2.65rem);
+    font-weight: 565;
+    line-height: 1.12;
+    letter-spacing: -.05em;
+}
+.project-title img { flex: none; width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 5px; }
+.project-description { max-width: 70ch; margin-bottom: 0; }
+.project-points { margin: 1.1rem 0 0; padding-left: 1.15rem; }
+.project-points li + li { margin-top: .45rem; }
+.project-points li::marker { color: var(--accent); }
+.project-skills, .project-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.15rem 0 0; padding: 0; }
+.project-skills .skill { background: var(--canvas); }
+.project-links { column-gap: 1.25rem; }
+.project-links a { color: var(--accent); text-decoration-color: #916c55; text-underline-offset: .23em; }
+.project-links a:hover { color: var(--ink); text-decoration-color: currentColor; }
+@media (max-width: 575px) {
+    .timeline-date { flex-basis: 1.35rem; }
+    .timeline-date > span:not(.date-rule) {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        white-space: nowrap;
     }
 }

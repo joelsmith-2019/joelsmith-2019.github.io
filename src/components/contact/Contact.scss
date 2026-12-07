@@ -1,14 +1,13 @@
-@use '../../App';
-
 #contact {
-    padding: 2vh 0;
-    color: App.$default-color;
-    background-color: App.$background-overlay;
-    border: 2px solid App.$background-overlay;
-    border-radius: 5px;
-    transition: border 0.3s ease-in-out;
-
-    &:hover {
-        border: 2px solid App.$primary;
-    }
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+#contact h2 { margin-bottom: 1.4rem; }
+#contact h2::before { margin-inline: auto; }
+.contact-links { gap: .65rem; }
+.contact-links .button { min-height: 44px; padding-inline: .85rem; }
+@media (max-width: 399px) {
+    .contact-links { flex-direction: column; }
 }

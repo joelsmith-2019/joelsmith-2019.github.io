@@ -1,0 +1,81 @@
+.hero-layout {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    min-height: calc(100svh - var(--nav-height));
+    padding-block: clamp(4.75rem, 8vw, 7rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(3.75rem, 7vw, 6.5rem);
+    font-weight: 580;
+    line-height: 1.04;
+    letter-spacing: -.065em;
+}
+
+.hero-role {
+    margin: .75rem 0 0;
+    color: var(--accent);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+}
+
+.hero-location {
+    margin: .25rem 0 0;
+    color: var(--muted);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem 1.35rem;
+    margin-top: 1.5rem;
+}
+
+.profile-link {
+    padding-block: .65rem;
+    color: var(--body-ink);
+    text-decoration-color: var(--muted);
+    text-underline-offset: .22em;
+}
+
+.profile-link:hover, .profile-link:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+.hero-scroll {
+    position: absolute;
+    inset-inline: 0;
+    bottom: clamp(.5rem, 2.5vh, 1.5rem);
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--muted);
+    border-radius: 50%;
+}
+
+.hero-scroll::after {
+    content: '';
+    width: .8rem;
+    height: .8rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.hero-scroll:hover, .hero-scroll:focus-visible { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-scroll::after { animation: scroll-nudge 1.8s ease-in-out .5s 2; }
+    @keyframes scroll-nudge {
+        50% { transform: translateY(4px) rotate(45deg); }
+    }
+}

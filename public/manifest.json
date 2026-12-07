@@ -4,17 +4,17 @@
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "16x16 32x32 48x48",
       "type": "image/x-icon"
     },
     {
-      "src": "logo120.png",
+      "src": "logo120.PNG",
       "type": "image/png",
       "sizes": "120x120"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#FFAB91",
-  "background_color": "#313131"
+  "theme_color": "#101315",
+  "background_color": "#101315"
 }

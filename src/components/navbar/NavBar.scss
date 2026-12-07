@@ -1,63 +1,27 @@
-@use '../../App.scss';
-
-.navbar {
-    background-color: App.$background-overlay;
-    border-bottom: 2px solid App.$primary;
-    position: fixed;
+.portfolio-nav {
+    position: sticky;
     top: 0;
-    width: 100%;
-    z-index: 1;
+    z-index: 5;
+    background: #101315;
+    border-bottom: 1px solid var(--line);
 }
-
-.navbar-toggler {
-    border: none;
-
-    &:focus {
-        box-shadow: none;
-    }
+.portfolio-nav .navbar { min-height: var(--nav-height); padding-block: .5rem; }
+.portfolio-nav .navbar-nav { align-items: center; gap: clamp(.9rem, 2.3vw, 2rem); }
+.n-link { display: inline-block; color: var(--body-ink); font-size: .95rem; text-decoration: none; }
+.n-link:hover, .n-link:focus-visible { color: var(--accent); }
+.logo {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    font: 1rem var(--mono);
 }
-
-.navbar-toggler-icon {
-    filter: invert(100%) brightness(1000%);
-}
-
-.logo-container {
-
-    .logo {
-        display: inline;
-        padding: 6px;
-        color: App.$primary;
-        border: 2px solid App.$primary;
-        border-radius: 50%;
-        transition: all 0.2s;
-
-        &:hover {
-            background-color: rgba(App.$default-color, 0.1);
-            border: 2px solid App.$default-color;
-            color: App.$default-color;
-        }
-    }
-}
-
-.n-link {
-    text-decoration: none;
-    color: App.$default-color;
-    margin: 3px 10px;
-    font-size: 20px;
-
-    &:hover {
-        color: App.$primary;
-    }
-}
-
-#resume {
-    padding: 6px;
-    border: 2px solid App.$primary;
-    border-radius: 5px;
-
-    transition: all 0.2s;
-
-    &:hover {
-        background-color: rgba(App.$default-color, 0.05);
-    }
+.portfolio-nav .navbar-toggler { border-color: var(--line); color: var(--accent); }
+.portfolio-nav .navbar-toggler-icon { filter: invert(1); }
+@media (max-width: 767px) {
+    .portfolio-nav .navbar-nav { gap: 0; align-items: stretch; padding-block: .5rem; }
+    .portfolio-nav li .n-link { display: block; padding-block: .5rem; }
 }

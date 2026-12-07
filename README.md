@@ -1,21 +1,13 @@
-# Portfolio
+# Joel Smith’s portfolio
 
-Here is my portfolio website. I used JavaScript, React, and Sass to develop the application.  
-Check it out in production at https://joelsmith-2019.github.io/.
+An Angular portfolio published at [joelsmith.io](https://joelsmith.io/). The single-page layout uses native section links and ships as static files.
 
-## Project Structure
+## Development
 
-The project is structured as follows:
+Use Node.js 24.15 or a newer 24.x release. Run `npm ci` and `npm start` to open the development server at `http://localhost:4200`. Run `npm test` for the portfolio tests.
 
-    .
-    ├── public                  'Public files'
-    ├── src                     'Source directory'
-    │   ├── components          'React components'
-    │   ├── images              'Images'
-    │   ├── App.js              'Main component'
-    │   ├── App.scss            'Main styles'
-    │   └── index.js            'Entry point'
-    ├── .gitignore              'Git ignore file'
-    ├── package.json            'NPM package file'
-    ├── package-lock.json       'NPM package lock file'
-    └── README.md               'This file'
+## GitHub Pages
+
+`npm run build` creates the deployable site in `dist/portfolio`. Relative asset URLs work at the custom domain and under a repository subpath. The custom domain is recorded in `public/CNAME`.
+
+The workflow tests and builds pull requests. Pushes to `main` also publish the build to the root of the existing `gh-pages` branch using the repository’s `ACTIONS_DEPLOY_ACCESS_TOKEN` secret. Pages should use that branch as its publishing source. To build and publish manually with your Git credentials, run `npm run deploy`.

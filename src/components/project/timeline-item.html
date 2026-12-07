@@ -1,0 +1,36 @@
+@let item = entry();
+@if (item.startDate || item.endDate) {
+    <div class="timeline-date">
+        @if (item.startDate) { <span>{{ item.startDate }}</span> }
+        @if (item.startDate && item.endDate) {
+            <span class="date-rule"><span class="visually-hidden">to</span></span>
+        }
+        @if (item.endDate) { <span>{{ item.endDate }}</span> }
+    </div>
+}
+<div class="timeline-detail">
+    <div class="project-role">{{ item.role }}</div>
+    <h3 class="project-title">
+        @if (item.logo) { <img [src]="item.logo" width="36" height="36" alt="" /> }
+        {{ item.title }}
+    </h3>
+    <p class="project-description">{{ item.description }}</p>
+    @if (item.points) {
+        <ul class="project-points">
+            @for (point of item.points; track point) { <li>{{ point }}</li> }
+        </ul>
+    }
+    @if (item.skills) {
+        <ul class="project-skills">
+            @for (skill of item.skills; track skill) { <li class="skill">{{ skill }}</li> }
+        </ul>
+    }
+    @if (item.website) {
+        <div class="project-links">
+            <a class="icon-link" [href]="item.website">
+                <svg class="link-icon" aria-hidden="true" focusable="false"><use href="images/link-icons.svg#website"></use></svg>
+                <span>{{ item.title }} website</span>
+            </a>
+        </div>
+    }
+</div>
