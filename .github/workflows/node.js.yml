@@ -1,6 +1,7 @@
 name: Portfolio
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -27,12 +28,39 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Publish to the existing GitHub Pages branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: portfolio
+          path: dist/portfolio/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+      - name: Remove previous build files
+        run: git rm -r --ignore-unmatch .
+      - uses: actions/download-artifact@v8
+        with:
+          name: portfolio
+          path: .
+      - name: Publish the tested build
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_DEPLOY_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          gh auth setup-git --hostname github.com
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npm run publish:pages
+          touch .nojekyll
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Deploy ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

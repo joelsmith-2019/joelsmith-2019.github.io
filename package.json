@@ -6,8 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test --watch=false",
-    "deploy": "npm run build && npm run publish:pages",
-    "publish:pages": "gh-pages --dist dist/portfolio --nojekyll"
+    "deploy": "gh workflow run node.js.yml --ref main"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
@@ -25,7 +24,6 @@
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.2",
-    "gh-pages": "^6.3.0",
     "jsdom": "^28.0.0",
     "typescript": "~6.0.0",
     "vitest": "^4.1.12"
