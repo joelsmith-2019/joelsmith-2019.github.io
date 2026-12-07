@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Joel Smith</title>
+  <rect width="32" height="32" rx="4" fill="#1c2327"/>
+  <defs><rect id="tile" width="3.5" height="3.5" rx=".55"/></defs>
+  <!-- J -->
+  <g fill="#ffa46e">
+    <use href="#tile" x="6.25" y="6.25"/>
+    <use href="#tile" x="10.25" y="6.25"/>
+    <use href="#tile" x="10.25" y="10.25"/>
+    <use href="#tile" x="10.25" y="14.25"/>
+    <use href="#tile" x="2.25" y="18.25"/>
+    <use href="#tile" x="10.25" y="18.25"/>
+    <use href="#tile" x="2.25" y="22.25"/>
+    <use href="#tile" x="6.25" y="22.25"/>
+    <use href="#tile" x="10.25" y="22.25"/>
+  </g>
+  <!-- S -->
+  <g fill="#ffa46e">
+    <use href="#tile" x="18.25" y="6.25"/>
+    <use href="#tile" x="22.25" y="6.25"/>
+    <use href="#tile" x="26.25" y="6.25"/>
+    <use href="#tile" x="18.25" y="10.25"/>
+    <use href="#tile" x="18.25" y="14.25"/>
+    <use href="#tile" x="22.25" y="14.25"/>
+    <use href="#tile" x="26.25" y="14.25"/>
+    <use href="#tile" x="26.25" y="18.25"/>
+    <use href="#tile" x="18.25" y="22.25"/>
+    <use href="#tile" x="22.25" y="22.25"/>
+    <use href="#tile" x="26.25" y="22.25"/>
+  </g>
+</svg>

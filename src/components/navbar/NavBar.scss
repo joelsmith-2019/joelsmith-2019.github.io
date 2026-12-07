@@ -9,15 +9,11 @@
 .portfolio-nav .navbar-nav { align-items: center; gap: clamp(.9rem, 2.3vw, 2rem); }
 .n-link { display: inline-block; color: var(--body-ink); font-size: .95rem; text-decoration: none; }
 .n-link:hover, .n-link:focus-visible { color: var(--accent); }
-.logo {
-    display: grid;
+.logo-container {
+    display: inline-grid;
     place-items: center;
     width: 2.4rem;
     height: 2.4rem;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    color: var(--accent);
-    font: 1rem var(--mono);
 }
 .portfolio-nav .navbar-toggler { border-color: var(--line); color: var(--accent); }
 .portfolio-nav .navbar-toggler-icon { filter: invert(1); }
